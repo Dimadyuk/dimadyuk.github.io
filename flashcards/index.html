@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards: Revise &amp; Recall</title>
+  <meta name="description" content="Build your own vocabulary flashcards in 22 languages. On-device offline translation, voice input, six study modes with SM-2 spaced repetition, streaks and offline dictionaries.">
+  <link rel="canonical" href="https://dimadyuk.github.io/flashcards/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flashcards: Revise &amp; Recall">
+  <meta property="og:description" content="Learn words that stick. Your own flashcards for 22 languages, offline on-device translation, voice input and spaced repetition.">
+  <meta property="og:url" content="https://dimadyuk.github.io/flashcards/">
+  <meta property="og:image" content="https://dimadyuk.github.io/flashcards/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dimadyuk.github.io/flashcards/img/og.jpg">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="img/icon.png">
+  <style>
+    :root {
+      --accent:#0A84FF; --accent2:#5E5CE6; --accent3:#FF9F0A; --success:#34C759;
+      --text:#1C1C22; --text2:rgba(28,28,34,.56);
+      --bg:#F4F5FA;
+      --glass:rgba(255,255,255,.62); --glass-border:rgba(120,120,140,.16);
+      --glow1:rgba(10,132,255,.22); --glow2:rgba(94,92,230,.20);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text:#F3F3F6; --text2:rgba(255,255,255,.64);
+        --bg:#0B0B10;
+        --glass:rgba(255,255,255,.07); --glass-border:rgba(255,255,255,.12);
+        --glow1:rgba(10,132,255,.32); --glow2:rgba(94,92,230,.30);
+      }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; -webkit-font-smoothing:antialiased; }
+    body::before { content:""; position:absolute; inset:0 0 auto 0; height:560px; z-index:-1;
+      background:radial-gradient(60% 100% at 20% 0%,var(--glow1),transparent 70%),radial-gradient(60% 100% at 80% 0%,var(--glow2),transparent 70%); }
+    main { max-width:960px; margin:0 auto; padding:32px 16px 48px; }
+    header { text-align:center; padding:24px 0 8px; }
+    header img { width:96px; height:96px; border-radius:24px; box-shadow:0 8px 24px rgba(10,132,255,.28); }
+    h1 { font-size:2.25rem; line-height:1.15; margin:16px 0 8px; letter-spacing:-.02em; }
+    .lead { color:var(--text2); font-size:1.125rem; max-width:620px; margin:0 auto 24px; }
+    .badges a { display:inline-block; margin:4px; padding:12px 20px; border-radius:16px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; text-decoration:none; font-weight:600; box-shadow:0 4px 16px rgba(10,132,255,.30); }
+    .shots { display:flex; gap:16px; overflow-x:auto; padding:32px 0; scroll-snap-type:x mandatory; }
+    .shots img { height:480px; width:auto; border-radius:24px; border:1px solid var(--glass-border); scroll-snap-align:center; flex:none; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .card { background:var(--glass); border:1px solid var(--glass-border); border-radius:20px; padding:20px; -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%); }
+    .card h2 { font-size:1.125rem; margin:0 0 8px; color:var(--accent); }
+    .card:nth-child(3n+2) h2 { color:var(--accent2); }
+    .card:nth-child(3n) h2 { color:var(--accent3); }
+    .card p { margin:0; color:var(--text2); }
+    footer { text-align:center; color:var(--text2); font-size:.9rem; margin-top:40px; }
+    footer a { color:var(--accent); }
+    @media (max-width:480px) { h1 { font-size:1.75rem; } .shots img { height:400px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/icon.png" alt="Flashcards app icon" width="96" height="96">
+    <h1>Flashcards: Revise &amp; Recall</h1>
+    <p class="lead">Learn words that stick. Build your own vocabulary flashcards in 22 languages and review them with spaced repetition - offline, by voice or with on-device translation.</p>
+    <p class="badges">
+      <a href="https://apps.apple.com/app/id6776578229">Download on the App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=app.flash.card.learning">Get it on Google Play</a>
+    </p>
+  </header>
+
+  <div class="shots">
+    <img src="img/02-turn-any-word.jpg" alt="Turn any word into a flashcard" loading="lazy">
+    <img src="img/03-translate-offline.jpg" alt="Offline on-device translation" loading="lazy">
+    <img src="img/04-add-with-voice.jpg" alt="Add cards with your voice" loading="lazy">
+    <img src="img/05-train-6-modes.jpg" alt="Six study modes" loading="lazy">
+    <img src="img/06-quiz-till-it-sticks.jpg" alt="Quiz yourself" loading="lazy">
+  </div>
+
+  <section class="grid">
+    <div class="card"><h2>Your words, not a fixed course</h2><p>Make cards for the vocabulary you actually need: travel, work or an exam. Type a word, say it, or let the app translate it.</p></div>
+    <div class="card"><h2>Offline, on-device translation</h2><p>Translation runs on your phone, so you can add and review words with no connection.</p></div>
+    <div class="card"><h2>Voice input</h2><p>Add and find cards by voice, hands-free. Every card can also be read aloud with text-to-speech.</p></div>
+    <div class="card"><h2>Six study modes</h2><p>Flip cards, multiple choice, listening dictation, typed translation, combined and by category.</p></div>
+    <div class="card"><h2>Spaced repetition (SM-2)</h2><p>Each review is scheduled by the SM-2 algorithm for the moment you are about to forget the word.</p></div>
+    <div class="card"><h2>Streaks and perfect days</h2><p>Daily streaks with a streak-saver reminder. Finish your goal and every due word to earn a perfect day.</p></div>
+    <div class="card"><h2>Offline dictionary library</h2><p>Download a dictionary once for better translations, word forms and grammar tables on your cards, plus a searchable word list.</p></div>
+    <div class="card"><h2>22 languages</h2><p>The app interface is available in 22 languages, and each language you study keeps its own cards and schedule.</p></div>
+    <div class="card"><h2>Reminders you can answer</h2><p>Answer a quiz right from the notification; the result feeds into your review schedule.</p></div>
+  </section>
+
+  <footer>
+    <p>Flashcards has a free tier and Premium subscription options; the annual plan starts with a 7-day free trial. Details are shown in the app and on the store pages.</p>
+    <p>
+      <a href="privacy-policy.html">Privacy Policy</a> ·
+      <a href="terms-conditions.html">Terms &amp; Conditions</a> ·
+      <a href="support.html">Support</a> ·
+      <a href="mailto:dimadyuk.dev@gmail.com">Contact</a>
+    </p>
+  </footer>
+</main>
+</body>
+</html>
