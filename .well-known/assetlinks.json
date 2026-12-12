@@ -1,11 +1,37 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "app.weather.sun.uv.index",
       "sha256_cert_fingerprints": [
         "2B:95:C1:D9:53:AF:F0:44:BE:8F:57:C8:47:7A:2C:63:F7:0A:6E:1E:2F:79:00:1C:E6:BF:A9:36:B8:3C:04:E9"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.flash.card.learning",
+      "sha256_cert_fingerprints": [
+        "A9:AF:E5:FB:0F:69:0E:83:22:5B:B6:97:CC:A8:66:17:37:3E:22:C9:E2:37:1B:7A:2D:E7:82:33:B0:DC:7B:F8"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.flash.card.learning.debug",
+      "sha256_cert_fingerprints": [
+        "A1:BF:D8:D5:68:24:77:BD:B0:B5:28:B8:73:19:58:85:5F:0C:9F:FC:6D:43:A6:AB:B6:E0:AE:04:64:28:97:6C"
       ]
     }
   }
