@@ -22,6 +22,11 @@
   .card .word { font-size:2rem; font-weight:700; margin:0 0 8px; overflow-wrap:anywhere; }
   .card .tr { font-size:1.25rem; color:#2D5BFF; margin:0 0 12px; overflow-wrap:anywhere; }
   .card .ex { font-style:italic; color:#566; margin:0; overflow-wrap:anywhere; }
+  .card ul.words { list-style:none; margin:0; padding:0; text-align:left; }
+  .card ul.words li { padding:6px 0; border-bottom:1px solid #dde2ee; overflow-wrap:anywhere; }
+  .card ul.words li:last-child { border-bottom:0; }
+  .card ul.words .lw { font-weight:700; }
+  .card ul.words .lt { color:#2D5BFF; }
 </style>
 </head>
 <body>
@@ -30,6 +35,7 @@
   <p class="word" id="word"></p>
   <p class="tr" id="tr"></p>
   <p class="ex" id="ex"></p>
+  <ul class="words" id="words" hidden></ul>
 </div>
 <p id="msg">Opening the store…</p>
 <p id="buttons" hidden>
@@ -39,6 +45,9 @@
 <p id="open" hidden><a class="btn" id="openBtn" href="#">Open in app / Download</a></p>
 <script>
 // Smart link: /flashcards/get/?s=&m=&c=&n= [&w=word&t=translation&wl=srcLang&tl=dstLang&e=example]
+// List of words (multi-word share): ...&tl=dstLang&w0=word&t0=translation&l0=wordLang[&e0=example] ... up to index 19
+//   (tl shared; an entry without w{i}/t{i}/l{i} is skipped; word/translation <=100, example <=200, lang <=16).
+//   Play referrer is capped at ~1000 encoded chars: examples are dropped first, then trailing words.
 // Android -> Google Play with Install Referrer, iOS -> App Store campaign (pt/ct), desktop -> buttons.
 // GA4 web stream: none exists yet for property 540212671 -> leave empty (no tracking) until created.
 var GA_MEASUREMENT_ID = 'G-708T8BDPMY';
@@ -60,16 +69,46 @@ var m = clean(q.get('m') || q.get('utm_medium'), 'unknown');
 var c = clean(q.get('c') || q.get('utm_campaign'), 'unknown');
 var n = clean(q.get('n') || q.get('utm_content'), '');
 var w = text('w'), t = text('t'), e = text('e', 300), wl = lang('wl'), tl = lang('tl');
-var hasWord = !!(w || t || e);
+var MAX_WORDS = 20, REFERRER_LIMIT = 1000;
+var list = [];
+for (var i = 0; i < MAX_WORDS; i++) {
+  var lw = text('w' + i, 100), lt = text('t' + i, 100), ll = lang('l' + i).slice(0, 16);
+  if (lw && lt && ll) list.push({ i: i, w: lw, t: lt, l: ll, e: text('e' + i, 200) });
+}
+var hasWord = !!(w || t || e || list.length);
 
 var ua = navigator.userAgent;
 var isAndroid = /Android/i.test(ua);
 var isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+// Appends list params; shrinks to fit REFERRER_LIMIT (encoded): drop e{i} first, then trailing whole entries.
+function withList(base) {
+  if (!list.length) return base;
+  function build(count, examples) {
+    var r = base;
+    for (var k = 0; k < count; k++) {
+      var it = list[k];
+      r += '&w' + it.i + '=' + encodeURIComponent(it.w) + '&t' + it.i + '=' + encodeURIComponent(it.t) + '&l' + it.i + '=' + encodeURIComponent(it.l);
+      if (examples && it.e) r += '&e' + it.i + '=' + encodeURIComponent(it.e);
+    }
+    return r;
+  }
+  function fits(r) { return encodeURIComponent(r).length <= REFERRER_LIMIT; }
+  var full = build(list.length, true);
+  if (fits(full)) return full;
+  var noEx = build(list.length, false);
+  if (fits(noEx)) return noEx;
+  for (var cnt = list.length - 1; cnt >= 1; cnt--) {
+    var r = build(cnt, false);
+    if (fits(r)) return r;
+  }
+  return base;
+}
 function playUrl() {
   var ref = 'utm_source=' + s + '&utm_medium=' + m + '&utm_campaign=' + c + (n ? '&utm_content=' + n : '');
   ['gclid', 'fbclid', 'ttclid'].forEach(function (k) { if (q.get(k)) ref += '&' + k + '=' + encodeURIComponent(q.get(k)); });
   [['w', w], ['t', t], ['wl', wl], ['tl', tl], ['e', e]].forEach(function (p) { if (p[1]) ref += '&' + p[0] + '=' + encodeURIComponent(p[1]); });
+  ref = withList(ref);
   return 'https://play.google.com/store/apps/details?id=' + PLAY_ID + '&referrer=' + encodeURIComponent(ref);
 }
 function appStoreUrl() {
@@ -100,6 +139,15 @@ function showCard() {
   document.getElementById('word').hidden = !w;
   document.getElementById('tr').hidden = !t;
   document.getElementById('ex').hidden = !e;
+  var ul = document.getElementById('words');
+  list.forEach(function (it) {
+    var li = document.createElement('li');
+    var a = document.createElement('span'); a.className = 'lw'; a.textContent = it.w;
+    var b = document.createElement('span'); b.className = 'lt'; b.textContent = it.t;
+    li.appendChild(a); li.appendChild(document.createTextNode(' \u2014 ')); li.appendChild(b);
+    ul.appendChild(li);
+  });
+  ul.hidden = !list.length;
   document.getElementById('card').hidden = false;
   var u = storeUrl();
   if (u) {
