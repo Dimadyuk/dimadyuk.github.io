@@ -14,10 +14,12 @@
 </p>
 <h3>UV Index</h3>
 <p>
-  <a href="https://dimadyuk.github.io/uvindex/" target="_blank">Marketing page</a><br>
-  <a href="https://dimadyuk.github.io/uvindex/support.html" target="_blank">App support page</a><br>
-  <a href="https://dimadyuk.github.io/uvindex/privacy-policy.html" target="_blank">Privacy policy</a><br>
-  <a href="https://dimadyuk.github.io/uvindex/terms-conditions.html" target="_blank">Terms &amp; Conditions</a>
+  <a href="https://getuvindex.com/" target="_blank">Website</a><br>
+  <a href="https://getuvindex.com/support" target="_blank">App support page</a><br>
+  <a href="https://getuvindex.com/legal/privacy" target="_blank">Privacy policy</a><br>
+  <a href="https://getuvindex.com/legal/terms" target="_blank">Terms &amp; Conditions</a><br>
+  The pages under <code>/uvindex/</code> here are redirect stubs; only the smart link
+  (<code>/uvindex/get/</code>) and the app association files stay on this domain.
 </p>
 <h3>Flashcards</h3>
 <p>
